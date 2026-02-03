@@ -55,30 +55,31 @@
                 <div class="toolbar-section">
                     <div class="section-title">COLOR</div>
                     <div class="color-grid">
-                        <button class="color-btn active" data-color="#000000" style="background: #000000;"></button>
-                        <button class="color-btn" data-color="#FF3B30" style="background: #FF3B30;"></button>
-                        <button class="color-btn" data-color="#FF9500" style="background: #FF9500;"></button>
-                        <button class="color-btn" data-color="#FFCC00" style="background: #FFCC00;"></button>
-                        <button class="color-btn" data-color="#34C759" style="background: #34C759;"></button>
-                        <button class="color-btn" data-color="#007AFF" style="background: #007AFF;"></button>
-                        <button class="color-btn" data-color="#5856D6" style="background: #5856D6;"></button>
-                        <button class="color-btn" data-color="#AF52DE" style="background: #AF52DE;"></button>
-                        <button class="color-btn" data-color="#FF2D92" style="background: #FF2D92;"></button>
-                        <button class="color-btn" data-color="#8E8E93" style="background: #8E8E93;"></button>
-                        <button class="color-btn" data-color="#FFFFFF" style="background: #FFFFFF; border: 1px solid #e0e0e0;"></button>
-                        <button class="color-btn custom-color" data-color="custom">
-                            <input type="color" id="customColor" value="#000000">
+                        <button class="color-btn active color-black" data-color="#000000" title="Black"></button>
+                        <button class="color-btn color-red" data-color="#FF3B30" title="Red"></button>
+                        <button class="color-btn color-orange" data-color="#FF9500" title="Orange"></button>
+                        <button class="color-btn color-yellow" data-color="#FFCC00" title="Yellow"></button>
+                        <button class="color-btn color-green" data-color="#34C759" title="Green"></button>
+                        <button class="color-btn color-blue" data-color="#007AFF" title="Blue"></button>
+                        <button class="color-btn color-purple" data-color="#5856D6" title="Purple"></button>
+                        <button class="color-btn color-pink" data-color="#AF52DE" title="Pink"></button>
+                        <button class="color-btn color-magenta" data-color="#FF2D92" title="Magenta"></button>
+                        <button class="color-btn color-gray" data-color="#8E8E93" title="Gray"></button>
+                        <button class="color-btn color-white" data-color="#FFFFFF" title="White"></button>
+                        <button class="color-btn custom-color" data-color="custom" title="Custom Color">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                                 <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
                                 <path d="M8 5V11M5 8H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                             </svg>
                         </button>
+                        <input type="color" id="customColor" value="#000000" aria-label="Custom color picker">
                     </div>
                 </div>
 
                 <div class="toolbar-section">
                     <div class="section-title">STROKE</div>
                     <div class="slider-container">
+                        <label for="strokeWidth" class="sr-only">Stroke Width</label>
                         <input type="range" id="strokeWidth" min="1" max="50" value="3" class="slider">
                         <div class="slider-value"><span id="strokeValue">3</span>px</div>
                     </div>
@@ -122,7 +123,9 @@
             <!-- Canvas Container -->
             <div class="canvas-container">
                 <div class="canvas-wrapper">
-                    <canvas id="drawingCanvas"></canvas>
+                    <canvas id="drawingCanvas">
+                        Your browser does not support HTML5 Canvas. Please use a modern browser to use this collaborative drawing application.
+                    </canvas>
                     <div id="cursorsContainer" class="cursors-container"></div>
                 </div>
                 <div class="canvas-info">

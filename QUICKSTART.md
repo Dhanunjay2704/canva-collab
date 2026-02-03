@@ -106,24 +106,5 @@ collaborative-canvas/
 └── ARCHITECTURE.md     # Technical details
 ```
 
-## Next Steps
 
-- Read [README.md](README.md) for full documentation
-- Read [ARCHITECTURE.md](ARCHITECTURE.md) for technical details
-- Explore the code and make modifications
-- Add new features!
 
-## Demo Video Suggestion
-
-Record a video showing:
-1. Opening multiple browser tabs
-2. Drawing in one tab appearing in others
-3. Using undo from different tabs
-4. Multiple users drawing simultaneously
-5. Cursor tracking between users
-
-This demonstrates all the key features!
-
----
-
-**Note**: This project uses vanilla JavaScript and the raw Canvas API (no libraries) as required by the assignment.

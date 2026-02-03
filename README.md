@@ -1,6 +1,7 @@
 # Collaborative Canvas - Real-Time Drawing Application
 
 A real-time collaborative drawing application where multiple users can draw simultaneously on a shared canvas with live synchronization.
+To view application click on this link: https://canva-collab.onrender.com
 
 ## Features
 
@@ -173,20 +174,3 @@ collaborative-canvas/
 └── ARCHITECTURE.md     # Technical documentation
 ```
 
-## Development Time
-
-**Total Time Spent**: ~8-10 hours
-
-- Planning & architecture: 1 hour
-- Frontend development: 3-4 hours
-- Backend development: 2 hours
-- Testing & debugging: 2-3 hours
-- Documentation: 1 hour
-
-## License
-
-MIT License - Feel free to use and modify
-
-## Feedback
-
-This project was built as a technical assessment. For questions or feedback, please contact via the submission channel.

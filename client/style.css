@@ -201,6 +201,22 @@ body {
     box-shadow: 0 0 0 4px rgba(0, 255, 136, 0.2);
 }
 
+/* Color button backgrounds */
+.color-btn.color-black { background: #000000; }
+.color-btn.color-red { background: #FF3B30; }
+.color-btn.color-orange { background: #FF9500; }
+.color-btn.color-yellow { background: #FFCC00; }
+.color-btn.color-green { background: #34C759; }
+.color-btn.color-blue { background: #007AFF; }
+.color-btn.color-purple { background: #5856D6; }
+.color-btn.color-pink { background: #AF52DE; }
+.color-btn.color-magenta { background: #FF2D92; }
+.color-btn.color-gray { background: #8E8E93; }
+.color-btn.color-white { 
+    background: #FFFFFF; 
+    border: 1px solid #e0e0e0;
+}
+
 .color-btn.custom-color {
     background: linear-gradient(135deg, #ff0055, #00ff88);
     display: flex;
@@ -215,6 +231,24 @@ body {
     width: 100%;
     height: 100%;
     cursor: pointer;
+}
+
+/* Hidden custom color input */
+#customColor {
+    display: none;
+}
+
+/* Screen reader only text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* Slider Styles */
