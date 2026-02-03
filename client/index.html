@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Canvas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">CANVAS<span class="logo-accent">SYNC</span></h1>
+                <div class="connection-status">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span id="statusText">Connecting...</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-count">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M4 17C4 13.6863 6.68629 11 10 11C13.3137 11 16 13.6863 16 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span id="userCount">0</span> online
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Toolbar -->
+            <aside class="toolbar">
+                <div class="toolbar-section">
+                    <div class="section-title">TOOLS</div>
+                    <div class="tool-group">
+                        <button class="tool-btn active" data-tool="brush" title="Brush (B)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 21L12 12M12 12L21 3M12 12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <button class="tool-btn" data-tool="eraser" title="Eraser (E)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="6" y="10" width="12" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 14L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <div class="section-title">COLOR</div>
+                    <div class="color-grid">
+                        <button class="color-btn active" data-color="#000000" style="background: #000000;"></button>
+                        <button class="color-btn" data-color="#FF3B30" style="background: #FF3B30;"></button>
+                        <button class="color-btn" data-color="#FF9500" style="background: #FF9500;"></button>
+                        <button class="color-btn" data-color="#FFCC00" style="background: #FFCC00;"></button>
+                        <button class="color-btn" data-color="#34C759" style="background: #34C759;"></button>
+                        <button class="color-btn" data-color="#007AFF" style="background: #007AFF;"></button>
+                        <button class="color-btn" data-color="#5856D6" style="background: #5856D6;"></button>
+                        <button class="color-btn" data-color="#AF52DE" style="background: #AF52DE;"></button>
+                        <button class="color-btn" data-color="#FF2D92" style="background: #FF2D92;"></button>
+                        <button class="color-btn" data-color="#8E8E93" style="background: #8E8E93;"></button>
+                        <button class="color-btn" data-color="#FFFFFF" style="background: #FFFFFF; border: 1px solid #e0e0e0;"></button>
+                        <button class="color-btn custom-color" data-color="custom">
+                            <input type="color" id="customColor" value="#000000">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M8 5V11M5 8H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <div class="section-title">STROKE</div>
+                    <div class="slider-container">
+                        <input type="range" id="strokeWidth" min="1" max="50" value="3" class="slider">
+                        <div class="slider-value"><span id="strokeValue">3</span>px</div>
+                    </div>
+                    <div class="stroke-preview">
+                        <div id="strokePreview" class="preview-circle"></div>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <div class="section-title">ACTIONS</div>
+                    <div class="action-group">
+                        <button class="action-btn" id="undoBtn" title="Undo (Ctrl+Z)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 10H15M5 10L9 6M5 10L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Undo
+                        </button>
+                        <button class="action-btn" id="redoBtn" title="Redo (Ctrl+Y)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M15 10H5M15 10L11 6M15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Redo
+                        </button>
+                        <button class="action-btn danger" id="clearBtn" title="Clear Canvas">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 6H16M7 6V4H13V6M8 9V15M12 9V15M5 6L6 16H14L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar-section users-section">
+                    <div class="section-title">ACTIVE USERS</div>
+                    <div id="usersList" class="users-list">
+                        <!-- Users will be added here dynamically -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Container -->
+            <div class="canvas-container">
+                <div class="canvas-wrapper">
+                    <canvas id="drawingCanvas"></canvas>
+                    <div id="cursorsContainer" class="cursors-container"></div>
+                </div>
+                <div class="canvas-info">
+                    <div class="info-item">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span id="latency">-- ms</span>
+                    </div>
+                    <div class="info-item">
+                        <span id="historyCount">0</span> actions
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
