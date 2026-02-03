@@ -1,7 +1,7 @@
 # Collaborative Canvas - Real-Time Drawing Application
 
 A real-time collaborative drawing application where multiple users can draw simultaneously on a shared canvas with live synchronization.
-To view application click on this link: https://canva-collab.onrender.com
+To view application click on this link: (https://canva-collab.onrender.com)
 
 ## Features
 
